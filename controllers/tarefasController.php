@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 include_once __DIR__ . '/../services/tarefasService.php';
 
@@ -26,6 +28,10 @@ switch ($action) {
             header("Location: ../pages/taskboard.php?erro=" . urlencode($e->getMessage()));
             exit;
         }
+        break;
+    
+    case 'atualizarStatus':
+        $taskService->atualizarStatus($usuario, $_POST);
         break;
 
     default:

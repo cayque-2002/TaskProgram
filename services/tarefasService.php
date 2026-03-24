@@ -37,5 +37,16 @@ class tarefasService {
         $repository->insert($data);
 
     }
-    
+
+    public function atualizarStatus($usuario, $data) {
+
+        if (empty($data['id']) || empty($data['statusid'])) {
+            throw new Exception("Dados inválidos");
+        }
+
+        $repository = new TarefasRepository();
+
+        $repository->updateStatus($data['id'], $data['statusid']);
+    }
+
 }

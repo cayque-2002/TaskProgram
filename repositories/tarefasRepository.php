@@ -20,6 +20,15 @@ class tarefasRepository {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function updateStatus($id, $statusId) {
+        $conn = Database::getConnection();
+
+        $stmt = $conn->prepare("UPDATE tarefas SET statusid = :status WHERE id = :id");
+        $stmt->bindParam(':status', $statusId);
+        $stmt->bindParam(':id', $id);
+        $stmt->execute();
+    }
+
     public function insert($data) {
         $conn = Database::getConnection();
 

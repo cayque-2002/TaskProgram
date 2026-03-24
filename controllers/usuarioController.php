@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 include_once __DIR__ . '/../services/usuarioService.php';
 
@@ -32,7 +34,7 @@ switch ($action) {
                 'perfilid' => $usuario['perfilid']
             ];
 
-            header("Location: ../pages/taskboard.php");
+            header("Location: ../controllers/tarefasController.php?action=listar");
             exit;
 
         } catch (Exception $e) {
