@@ -25,7 +25,7 @@ $perfis = $perfilService->listarPerfis();
     <div class="card shadow p-4" style="width: 350px;">
         <h3 class="text-center mb-3">Cadastro</h3>
 
-        <form action="../controllers/usuarioController.php?action=login" method="POST">
+        <form action="../controllers/usuarioController.php?action=criar" method="POST">
             
             <div class="mb-3">
                 <label>Nome</label>
@@ -132,8 +132,3 @@ function toggleSenha() {
 }
 </script>
 
-  id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    nome VARCHAR(150) NOT NULL,
-    email VARCHAR(150) NOT NULL UNIQUE,
-    senha VARCHAR(255) NOT NULL,
-    perfilid BIGINT NOT NULL,

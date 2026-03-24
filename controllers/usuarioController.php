@@ -1,17 +1,53 @@
 <?php
+session_start();
 
 include_once __DIR__ . '/../services/usuarioService.php';
 
 $usuarioService = new UsuarioService();
+$action = $_GET['action'] ?? null;
 
-try {
-    $usuarioService->criar($_POST);
+switch ($action) {
 
-    header("Location: ../pages/cadastro.php?sucesso=1");
-    exit;
+    case 'criar':
+        try {
+            $usuarioService->criar($_POST);
 
-} catch (Exception $e) {
+            header("Location: ../pages/cadastro.php?sucesso=1");
+            exit;
 
-    header("Location: ../pages/cadastro.php?erro=" . urlencode($e->getMessage()));
-    exit;
+        } catch (Exception $e) {
+            header("Location: ../pages/cadastro.php?erro=" . urlencode($e->getMessage()));
+            exit;
+        }
+        break;
+
+    case 'login':
+        try {
+            $usuario = $usuarioService->login($_POST);
+
+            $_SESSION['usuario'] = [
+                'id' => $usuario['id'],
+                'nome' => $usuario['nome'],
+                'email' => $usuario['email'],
+                'perfilid' => $usuario['perfilid']
+            ];
+
+            header("Location: ../pages/taskboard.php");
+            exit;
+
+        } catch (Exception $e) {
+            header("Location: ../pages/login.php?erro=" . urlencode($e->getMessage()));
+            exit;
+        }
+        break;
+
+    case 'logout':
+        session_destroy();
+        header("Location: ../pages/login.php");
+        exit;
+        break;
+
+    default:
+        echo "Ação inválida";
+        break;
 }
