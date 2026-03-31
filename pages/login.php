@@ -1,75 +1,47 @@
+<?php
+$erro = $_GET['erro'] ?? null;
+?>
+
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>TaskProgram</title>
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - TaskProgram</title>
+  <link rel="stylesheet" href="../public/css/styles.css">
 </head>
-<body class="bg-light">
+<body>
+  <div class="page-center">
+    <div class="auth-card">
+      <div class="brand">
+        <h1>TaskProgram</h1>
+        <p>Acesse sua conta para gerenciar suas tarefas</p>
+      </div>
 
-<div class="container d-flex justify-content-center align-items-center vh-100">
-    
-    <div class="card shadow p-4" style="width: 350px;">
-        <h3 class="text-center mb-3">Login</h3>
+      <form method="POST" action="/TaskProgram/controllers/usuarioController.php?action=login">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input class="form-control" type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+        </div>
 
-        <form action="../controllers/usuarioController.php?action=login" method="POST">
-            
-            <div class="mb-3">
-                <label>Email</label>
-                <input type="email" name="email" class="form-control" required>
-            </div>
+        <div class="form-group">
+          <label for="senha">Senha</label>
+          <input class="form-control" type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+        </div>
 
-            <div class="mb-3">
-                <label>Senha</label>
+        <button type="submit" class="btn btn-primary">Entrar</button>
 
-                <div class="input-group">
-                    <input type="password" name="senha" id="senha" class="form-control" required>
+        <div class="form-footer">
+          Não tem cadastro? <a href="/TaskProgram/pages/cadastro.php">Cadastre-se</a>
+        </div>
 
-                    <button type="button" class="btn btn-outline-secondary" onclick="toggleSenha()">
-                        <i id="iconSenha" class="bi bi-eye"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div class="mb-3 text-center">
-                <span>Não tem cadastro? </span>
-                <a href="cadastro.php">Cadastre-se</a>
-            </div>
-
-            <button type="submit" class="btn btn-primary w-100">
-                Entrar
-                <?php if (isset($_GET['erro'])): ?>
-                    <div class="alert alert-danger">
-                        Email ou senha inválidos
-                    </div>
-                <?php endif; ?>
-            </button>
-
-        </form>
+        <?php if (!empty($erro)) : ?>
+          <div class="alert alert-error">
+            <?= htmlspecialchars($erro) ?>
+          </div>
+        <?php endif; ?>
+      </form>
     </div>
-
-</div>
-
+  </div>
 </body>
-
-<script>
-function toggleSenha() {
-    const input = document.getElementById("senha");
-    const icon = document.getElementById("iconSenha");
-
-    if (input.type === "password") {
-        input.type = "text";
-        icon.classList.remove("bi-eye");
-        icon.classList.add("bi-eye-slash");
-    } else {
-        input.type = "password";
-        icon.classList.remove("bi-eye-slash");
-        icon.classList.add("bi-eye");
-    }
-}
-</script>
-
 </html>

@@ -5,130 +5,74 @@ include_once __DIR__ . '/../services/usuarioService.php';
 
 $perfilService = new PerfilService();
 $perfis = $perfilService->listarPerfis();
+
+$sucesso = $_GET['sucesso'] ?? null;
+$erro = $_GET['erro'] ?? null;
 ?>
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>TaskProgram</title>
-
-    <!-- Bootstrap -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro - TaskProgram</title>
+  <link rel="stylesheet" href="../public/css/styles.css">
 </head>
-<body class="bg-light">
+<body>
+  <div class="page-center">
+    <div class="auth-card">
+      <div class="brand">
+        <h1>TaskProgram</h1>
+        <p>Crie sua conta para começar a usar o sistema</p>
+      </div>
 
-<div class="container d-flex justify-content-center align-items-center vh-100">
-    
-    <div class="card shadow p-4" style="width: 350px;">
-        <h3 class="text-center mb-3">Cadastro</h3>
+      <form method="POST" action="/TaskProgram/controllers/usuarioController.php?action=criar">
+        <div class="form-group">
+          <label for="nome">Nome</label>
+          <input class="form-control" type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+        </div>
 
-        <form action="../controllers/usuarioController.php?action=criar" method="POST">
-            
-            <div class="mb-3">
-                <label>Nome</label>
-                <input type="nome" name="nome" class="form-control" required>
-            </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input class="form-control" type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+        </div>
 
-            <div class="mb-3">
-                <label>Email</label>
-                <input type="email" name="email" class="form-control" required>
-            </div>
+        <div class="form-group">
+          <label for="senha">Senha</label>
+          <input class="form-control" type="password" id="senha" name="senha" placeholder="Crie uma senha" required>
+        </div>
 
-             <div class="mb-3">
-                <label>Senha</label>
+        <div class="form-group">
+          <label for="perfilid">Perfil</label>
+          <select id="perfilid" name="perfilid" required>
+            <option value="">Selecione...</option>
+            <?php foreach ($perfis as $perfil) : ?>
+              <option value="<?= htmlspecialchars($perfil['id']) ?>">
+                <?= htmlspecialchars($perfil['descricao']) ?>
+              </option>
+            <?php endforeach; ?>
+          </select>
+        </div>
 
-                <div class="input-group">
-                    <input type="password" name="senha" id="senha" class="form-control" required>
+        <button type="submit" class="btn btn-primary">Cadastrar</button>
 
-                    <button type="button" class="btn btn-outline-secondary" onclick="toggleSenha()">
-                        <i id="iconSenha" class="bi bi-eye"></i>
-                    </button>
-                </div>
-            </div>
-            
-            <div class="mb-3">
-                <label>Perfil</label>
-                <select name="perfilid" class="form-select" required>
-                    <option value="">Selecione...</option>
+        <div class="form-footer">
+          Já tem conta? <a href="/TaskProgram/pages/login.php">Entrar</a>
+        </div>
 
-                    <?php foreach ($perfis as $perfil): ?>
-                        <option value="<?= $perfil['id'] ?>">
-                            <?= $perfil['descricao'] ?>
-                        </option>
-                    <?php endforeach; ?>
+        <?php if (!empty($sucesso)) : ?>
+          <div class="alert alert-success">
+            Usuário cadastrado com sucesso!
+          </div>
+        <?php endif; ?>
 
-                </select>
-            </div>
-
-            <!-- Botão -->
-            <button type="submit" class="btn btn-success w-100">
-                Cadastrar
-            </button>
-
-            <!-- Link login -->
-            <div class="mt-3 text-center">
-                <span>Já tem conta? </span>
-                <a href="login.php">Entrar</a>
-            </div>
-
-        </form>
+        <?php if (!empty($erro)) : ?>
+          <div class="alert alert-error">
+            <?= htmlspecialchars($erro) ?>
+          </div>
+        <?php endif; ?>
+      </form>
     </div>
-
-</div>
-
-
-<!-- Toast -->
-<div class="position-fixed top-0 end-0 p-3" style="z-index: 9999">
-
-    <?php if (isset($_GET['sucesso'])): ?>
-        <div class="toast align-items-center text-bg-success border-0 show">
-            <div class="d-flex">
-                <div class="toast-body">
-                    ✅ Usuário cadastrado com sucesso!
-                </div>
-            </div>
-        </div>
-    <?php endif; ?>
-
-    <?php if (isset($_GET['erro'])): ?>
-        <div class="toast align-items-center text-bg-danger border-0 show">
-            <div class="d-flex">
-                <div class="toast-body">
-                    ❌ <?= $_GET['erro'] ?>
-                </div>
-            </div>
-        </div>
-    <?php endif; ?>
-
-</div>
-
+  </div>
 </body>
 </html>
-
-<script>
-setTimeout(() => {
-    const toasts = document.querySelectorAll('.toast');
-    toasts.forEach(t => t.remove());
-}, 3000);
-</script>
-
-<script>
-function toggleSenha() {
-    const input = document.getElementById("senha");
-    const icon = document.getElementById("iconSenha");
-
-    if (input.type === "password") {
-        input.type = "text";
-        icon.classList.remove("bi-eye");
-        icon.classList.add("bi-eye-slash");
-    } else {
-        input.type = "password";
-        icon.classList.remove("bi-eye-slash");
-        icon.classList.add("bi-eye");
-    }
-}
-</script>
-

@@ -14,159 +14,69 @@ foreach ($tarefas as $tarefa) {
 ?>
 
 <!DOCTYPE html>
-<html lang="pt-br">
-    <head>
-        <meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Board - TaskProgram</title>
+  <link rel="stylesheet" href="../public/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="topbar">
+      <div class="logo">TaskProgram</div>
 
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+      <div class="topbar-actions">
+        <a href="/TaskProgram/pages/cadastro.php" class="btn btn-secondary btn-inline">Novo usuário</a>
+        <a href="/TaskProgram/controllers/usuarioController.php?action=logout" class="btn btn-primary btn-inline">Sair</a>
+      </div>
+    </div>
 
-        <style>
-            .kanban-column {
-                min-height: 400px;
-                background: #f8f9fa;
-                border-radius: 10px;
-                padding: 10px;
-            }
+    <div class="board-title">
+      <h2>Task Board</h2>
+      <p>Organize suas tarefas de forma simples, visual e produtiva.</p>
+    </div>
 
-            .task-card {
-                cursor: grab;
-            }
-        </style>
-    </head>
+    <div class="board-grid">
+      <div class="board-column">
+        <h3>To Do</h3>
 
-    <script>
-        function allowDrop(ev) {
-            ev.preventDefault();
-        }
-
-        function drag(ev) {
-            ev.dataTransfer.setData("text", ev.target.id);
-        }
-
-        function drop(ev) {
-            ev.preventDefault();
-
-            const data = ev.dataTransfer.getData("text");
-            const task = document.getElementById(data);
-            const column = ev.currentTarget;
-
-            column.appendChild(task);
-
-            const taskId = data.replace('task-', '');
-            const statusId = column.getAttribute('data-status');
-
-            atualizarStatus(taskId, statusId);
-        }
-
-        function atualizarStatus(taskId, statusId) {
-
-            fetch('../controllers/tarefasController.php?action=atualizarStatus', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: `id=${taskId}&statusid=${statusId}`
-            });
-        }
-
-        function toggleTheme() {
-            const body = document.body;
-            const icon = document.getElementById("themeIcon");
-
-            body.classList.toggle("bg-dark");
-            body.classList.toggle("text-white");
-
-            if (body.classList.contains("bg-dark")) {
-                icon.classList.remove("bi-moon");
-                icon.classList.add("bi-sun");
-            } else {
-                icon.classList.remove("bi-sun");
-                icon.classList.add("bi-moon");
-            }
-        }
-
-    </script>
-
-    <body>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
-    
-            <!-- Nome do sistema -->
-            <a class="navbar-brand fw-bold" href="#">
-                TaskProgram
-            </a>
-
-            <div class="ms-auto d-flex align-items-center gap-3">
-
-                <!-- Toggle tema -->
-                <button class="btn btn-outline-light" onclick="toggleTheme()" title="Alternar tema">
-                    <i id="themeIcon" class="bi bi-moon"></i>
-                </button>
-
-                <span class="text-white">
-                    <?= $_SESSION['usuario']['nome'] ?>
-                </span>
-
-                <!-- Logout -->
-                <a href="../controllers/usuarioController.php?action=logout" 
-                class="btn btn-outline-danger" title="Sair">
-                    <i class="bi bi-box-arrow-right"></i>
-                </a>
-
-            </div>
-
-        </nav>
-
-        <div class="container mt-5">
-            <div class="container mt-4">
-                <h3 class="mb-4">Task Board</h3>
-
-                <div class="row">
-
-                    <!-- TO DO -->
-                    <div class="col-md-4">
-                        <h5>To Do</h5>
-                        <div class="kanban-column" data-status="1" ondrop="drop(event)" ondragover="allowDrop(event)">
-                            <?php foreach ($todo as $tarefa): ?>
-                                <div class="card mb-2 task-card" draggable="true" ondragstart="drag(event)" id="task-<?= $tarefa['id'] ?>">
-                                    <div class="card-body">
-                                        <strong><?= $tarefa['titulo'] ?></strong>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-
-                    <!-- DOING -->
-                    <div class="col-md-4">
-                        <h5>Doing</h5>
-                        <div class="kanban-column" data-status="2" ondrop="drop(event)" ondragover="allowDrop(event)">
-                            <?php foreach ($doing as $tarefa): ?>
-                                <div class="card mb-2 task-card" draggable="true" ondragstart="drag(event)" id="task-<?= $tarefa['id'] ?>">
-                                    <div class="card-body">
-                                        <strong><?= $tarefa['titulo'] ?></strong>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-
-                    <!-- DONE -->
-                    <div class="col-md-4">
-                        <h5>Done</h5>
-                        <div class="kanban-column" data-status="3" ondrop="drop(event)" ondragover="allowDrop(event)">
-                            <?php foreach ($done as $tarefa): ?>
-                                <div class="card mb-2 task-card" draggable="true" ondragstart="drag(event)" id="task-<?= $tarefa['id'] ?>">
-                                    <div class="card-body">
-                                        <strong><?= $tarefa['titulo'] ?></strong>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
+        <div class="task-card">
+          <h4>Criar tela de login</h4>
+          <p>Montar layout da autenticação e validar fluxo inicial.</p>
+          <div class="task-meta">
+            <span class="badge badge-todo">To Do</span>
+            <span class="task-date">Hoje</span>
+          </div>
         </div>
-    </body>
+      </div>
+
+      <div class="board-column">
+        <h3>Doing</h3>
+
+        <div class="task-card">
+          <h4>Melhorar UX do sistema</h4>
+          <p>Aplicar uma identidade visual mais moderna nas páginas principais.</p>
+          <div class="task-meta">
+            <span class="badge badge-doing">Doing</span>
+            <span class="task-date">Em andamento</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="board-column">
+        <h3>Done</h3>
+
+        <div class="task-card">
+          <h4>Estruturar projeto</h4>
+          <p>Separação por camadas e organização inicial concluídas.</p>
+          <div class="task-meta">
+            <span class="badge badge-done">Done</span>
+            <span class="task-date">Concluído</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
 </html>
